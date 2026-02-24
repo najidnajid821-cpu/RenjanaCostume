@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Kostum Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header / Navigasi -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-tshirt"></i> Kostum<span>Premium</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#products">Koleksi</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Kostum Berkualitas<br>Untuk Setiap Momen</h1>
+            <p>Sewa kostum premium dengan harga terjangkau. Tersedia berbagai tema!</p>
+            <a href="#products" class="btn-primary">Lihat Koleksi</a>
+        </div>
+    </section>
+
+    <!-- Kategori -->
+    <section class="categories">
+        <h2>Kategori Kostum</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="filterProducts('all')">
+                <i class="fas fa-globe"></i>
+                <span>Semua</span>
+            </div>
+            <div class="category-card" onclick="filterProducts('superhero')">
+                <i class="fas fa-mask"></i>
+                <span>Superhero</span>
+            </div>
+            <div class="category-card" onclick="filterProducts('disney')">
+                <i class="fas fa-crown"></i>
+                <span>Disney</span>
+            </div>
+            <div class="category-card" onclick="filterProducts('traditional')">
+                <i class="fas fa-landmark"></i>
+                <span>Tradisional</span>
+            </div>
+            <div class="category-card" onclick="filterProducts('halloween')">
+                <i class="fas fa-ghost"></i>
+                <span>Halloween</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produk Section -->
+    <section id="products" class="products-section">
+        <h2>Koleksi Kostum</h2>
+        <div class="products-grid" id="productsGrid">
+            <!-- Produk akan dimuat melalui JavaScript -->
+        </div>
+    </section>
+
+    <!-- Modal Detail Produk -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            
+            <div class="modal-body">
+                <!-- Image Slider -->
+                <div class="product-slider">
+                    <div class="slider-container" id="sliderContainer">
+                        <!-- Gambar akan dimuat di sini -->
+                    </div>
+                    <button class="slider-btn prev" onclick="changeSlide(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn next" onclick="changeSlide(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <div class="slider-dots" id="sliderDots">
+                        <!-- Dots akan dimuat di sini -->
+                    </div>
+                </div>
+
+                <!-- Info Produk -->
+                <div class="product-info">
+                    <span class="product-category" id="modalCategory">Kategori</span>
+                    <h3 id="modalTitle">Nama Kostum</h3>
+                    <div class="product-price" id="modalPrice">Rp 0</div>
+                    <p class="product-description" id="modalDescription">Deskripsi produk</p>
+                    
+                    <div class="size-options">
+                        <label>Ukuran Tersedia:</label>
+                        <div class="sizes">
+                            <span class="size-tag">S</span>
+                            <span class="size-tag">M</span>
+                            <span class="size-tag">L</span>
+                            <span class="size-tag">XL</span>
+                        </div>
+                    </div>
+
+                    <div class="quantity-selector">
+                        <label>Jumlah:</label>
+                        <div class="qty-controls">
+                            <button onclick="changeQty(-1)">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button onclick="changeQty(1)">+</button>
+                        </div>
+                    </div>
+
+                    <button class="btn-whatsapp" onclick="bookViaWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> Book Now via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>KostumPremium</h4>
+                <p>Toko kostum terpercaya dengan koleksi terlengkap.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Kontak</h4>
+                <p><i class="fas fa-phone"></i> +62 812 3456 7890</p>
+                <p><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</p>
+            </div>
+            <div class="footer-section">
+                <h4>Ikuti Kami</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 KostumPremium. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
